@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Слово — языковая практика</title>
+  <meta name="description" content="Бесплатный тренажёр слов для 8 языков: английский, русский, китайский, немецкий, испанский, турецкий, французский, итальянский. Уровни A1–C2 и HSK, карточки, тесты, аудирование.">
+  <meta property="og:title" content="Слово — языковая практика">
+  <meta property="og:description" content="Учите слова 8 языков по уровням A1–C2 и HSK: карточки, тесты и повторение.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Слово, на главную"><span class="brand-mark">文</span><span>слово<span class="brand-dot">.</span></span></a>
+      <div class="top-actions"><span id="activeLanguageLabel" class="active-language"></span><button id="themeToggle" class="icon-button" aria-label="Сменить тему" title="Сменить тему">◐</button></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div><span class="eyebrow" data-i18n="eyebrow">ТВОЯ ЯЗЫКОВАЯ ПРАКТИКА</span><h1 data-i18n="headline">Каждый день — новое слово.</h1><p data-i18n="intro">Короткие уроки, понятные примеры и повторение в нужный момент.</p></div>
+        <div class="streak-card"><span class="streak-flame">✦</span><div><strong id="streakCount">0</strong><span data-i18n="streak">дней подряд</span></div></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="languageTitle">
+        <div class="section-heading"><div><span class="step-label">01</span><h2 id="languageTitle" data-i18n="chooseLanguage">Выбери язык</h2></div><span class="muted" data-i18n="changeAnytime">Можно сменить в любой момент</span></div>
+        <div id="languageGrid" class="language-grid"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="courseTitle">
+        <div class="section-heading"><div><span class="step-label">02</span><h2 id="courseTitle" data-i18n="chooseCourse">Настрой занятие</h2></div><div class="today-count"><span class="today-dot"></span><span id="dueLabel">0 слов сегодня</span></div></div>
+        <div class="filters-row">
+          <label class="field-label"><span data-i18n="level">Уровень</span><select id="levelSelect"></select></label>
+          <label class="field-label topic-field"><span data-i18n="topic">Тема</span><select id="topicSelect"></select></label>
+          <label class="field-label quantity-field"><span data-i18n="wordCount">Слов за занятие</span><input id="quantityInput" type="number" min="1" max="1000" step="1" inputmode="numeric" value="10"></label>
+          <button id="startButton" class="primary-button"><span data-i18n="startLearning">Начать учиться</span><span aria-hidden="true">↗</span></button>
+        </div>
+        <button id="levelWordsButton" class="level-words-button" data-i18n="levelWords">Слова этого уровня →</button>
+        <div id="progressStrip" class="progress-strip"></div>
+      </section>
+
+      <section id="studySection" class="section-block study-section" aria-labelledby="studyTitle">
+        <div class="section-heading"><div><span class="step-label">03</span><h2 id="studyTitle" data-i18n="study">Практика</h2></div><span id="deckCount" class="muted"></span></div>
+        <div class="study-layout">
+          <aside class="exercise-nav" id="exerciseNav"></aside>
+          <div class="practice-area" id="practiceArea"></div>
+        </div>
+      </section>
+
+      <section class="section-block my-words-section" aria-labelledby="wordsTitle">
+        <div class="section-heading"><div><span class="step-label">04</span><h2 id="wordsTitle" data-i18n="myWords">Мои слова</h2></div><span id="myWordsCount" class="muted"></span></div>
+        <div class="word-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" data-i18n-placeholder="search" placeholder="Найти слово или перевод"></label><label class="check-label"><input id="favoritesOnly" type="checkbox"><span data-i18n="favoritesOnly">Только избранное</span></label><button id="addWordButton" class="secondary-button" data-i18n="addWord">＋ Добавить слово</button></div>
+        <div id="wordList" class="word-list"></div>
+        <div class="data-actions"><div><strong data-i18n="saveProgress">Сохрани прогресс</strong><span data-i18n="saveHint">Переноси слова и результаты между устройствами.</span></div><div class="data-buttons"><button id="exportButton" class="text-button" data-i18n="export">↓ Скачать файл</button><label class="text-button upload-label" for="importInput" data-i18n="import">↑ Загрузить файл</label><input id="importInput" type="file" accept="application/json,.json" hidden></div></div>
+      </section>
+    </main>
+    <footer><span>слово<span class="brand-dot">.</span></span><span data-i18n="footer">Учись в своём темпе. Прогресс хранится в этом браузере.</span><a class="license-link" href="SOURCES_AND_LICENSES.md" data-i18n="sourcesLicenses">Источники и лицензии</a></footer>
+  </div>
+  <dialog id="addDialog" class="modal"><form method="dialog" id="addForm"><div class="modal-head"><h2 data-i18n="newWord">Новое слово</h2><button class="icon-button" value="cancel" aria-label="Закрыть">×</button></div><label class="field-label"><span data-i18n="word">Слово</span><input name="word" required maxlength="80"></label><label class="field-label"><span data-i18n="translation">Перевод</span><input name="translation" required maxlength="120"></label><label class="field-label"><span data-i18n="pronunciation">Транскрипция</span><input name="pronunciation" maxlength="80"></label><label class="field-label"><span data-i18n="topic">Тема</span><select name="topic" id="addTopic"></select></label><label class="field-label"><span data-i18n="exampleOptional">Пример (необязательно)</span><input name="example" maxlength="180"></label><button class="primary-button full-button" value="save" data-i18n="saveWord">Сохранить слово</button></form></dialog>
+  <dialog id="levelDialog" class="level-modal"><div class="level-modal-inner"><div class="modal-head"><div><span class="eyebrow" id="levelDialogEyebrow"></span><h2 id="levelDialogTitle"></h2></div><button class="icon-button" id="closeLevelDialog" aria-label="Close">×</button></div><p id="levelDialogNote" class="level-dialog-note"></p><label class="search-box level-search"><span aria-hidden="true">⌕</span><input id="levelSearch" type="search" data-i18n-placeholder="levelSearch" placeholder="Поиск в словаре"></label><div class="level-filters"><label class="check-label"><input id="hideFlagged" type="checkbox" checked><span data-i18n="hideNames">Скрыть имена и обрывки слов</span></label><label class="check-label"><input id="onlyNew" type="checkbox"><span data-i18n="onlyNew">Только новые</span></label><button id="studyLevelButton" class="primary-button" type="button" data-i18n="studyLevel">Учить слова этого уровня</button></div><div id="levelVocabulary" class="level-vocabulary"></div></div></dialog>
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
+  <script src="app.js?v=3"></script>
+  <script src="data/en.js?v=3"></script><script src="data/ru.js?v=3"></script><script src="data/zh.js?v=3"></script><script src="data/de.js?v=3"></script><script src="data/es.js?v=3"></script><script src="data/tr.js?v=3"></script><script src="data/fr.js?v=3"></script><script src="data/it.js?v=3"></script>
+  <script>initApp();</script>
+</body>
+</html>
