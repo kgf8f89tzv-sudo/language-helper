@@ -62,3 +62,11 @@ Words from 《TBCL華語文詞表2026修訂版》, National Academy for Educatio
 - **Complete HSK Vocabulary** (drkameleon, https://github.com/drkameleon/complete-hsk-vocabulary) — список слов HSK 3.0 (уровни 1–6 и 7–9) с пиньинем. Лицензия MIT.
 
 Переводы сопоставлены автоматически и частично исправлены вручную; это не официальные словарные статьи.
+
+## Примеры предложений
+
+**Источник:** Tatoeba, https://tatoeba.org. Выгрузка по языкам: https://downloads.tatoeba.org/exports/per_language/ (загружена 19 декабря 2026).
+
+Для каждого слова отобраны 1–2 коротких предложения с переводом на русский (для русского — на английский). Если прямого перевода на русский нет, перевод взят через английский перевод того же предложения. Предложения не изменялись; при сборке фразы и в пропусках из них только убираются или скрываются слова.
+
+Attribution: Sentences from Tatoeba (https://tatoeba.org), licensed under CC BY 2.0 FR, https://creativecommons.org/licenses/by/2.0/fr/. Some sentences are released under CC0 1.0.

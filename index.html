@@ -10,7 +10,7 @@
   <meta property="og:description" content="Учите слова 8 языков по уровням A1–C2 и HSK: карточки, тесты и повторение.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="app-shell">
@@ -62,8 +62,8 @@
   <dialog id="addDialog" class="modal"><form method="dialog" id="addForm"><div class="modal-head"><h2 data-i18n="newWord">Новое слово</h2><button class="icon-button" value="cancel" aria-label="Закрыть">×</button></div><label class="field-label"><span data-i18n="word">Слово</span><input name="word" required maxlength="80"></label><label class="field-label"><span data-i18n="translation">Перевод</span><input name="translation" required maxlength="120"></label><label class="field-label"><span data-i18n="pronunciation">Транскрипция</span><input name="pronunciation" maxlength="80"></label><label class="field-label"><span data-i18n="topic">Тема</span><select name="topic" id="addTopic"></select></label><label class="field-label"><span data-i18n="exampleOptional">Пример (необязательно)</span><input name="example" maxlength="180"></label><button class="primary-button full-button" value="save" data-i18n="saveWord">Сохранить слово</button></form></dialog>
   <dialog id="levelDialog" class="level-modal"><div class="level-modal-inner"><div class="modal-head"><div><span class="eyebrow" id="levelDialogEyebrow"></span><h2 id="levelDialogTitle"></h2></div><button class="icon-button" id="closeLevelDialog" aria-label="Close">×</button></div><p id="levelDialogNote" class="level-dialog-note"></p><label class="search-box level-search"><span aria-hidden="true">⌕</span><input id="levelSearch" type="search" data-i18n-placeholder="levelSearch" placeholder="Поиск в словаре"></label><div class="level-filters"><label class="check-label"><input id="hideFlagged" type="checkbox" checked><span data-i18n="hideNames">Скрыть имена и обрывки слов</span></label><label class="check-label"><input id="onlyNew" type="checkbox"><span data-i18n="onlyNew">Только новые</span></label><button id="studyLevelButton" class="primary-button" type="button" data-i18n="studyLevel">Учить слова этого уровня</button></div><div id="levelVocabulary" class="level-vocabulary"></div></div></dialog>
   <div id="toast" role="status" aria-live="polite" class="toast"></div>
-  <script src="app.js?v=3"></script>
-  <script src="data/en.js?v=3"></script><script src="data/ru.js?v=3"></script><script src="data/zh.js?v=3"></script><script src="data/de.js?v=3"></script><script src="data/es.js?v=3"></script><script src="data/tr.js?v=3"></script><script src="data/fr.js?v=3"></script><script src="data/it.js?v=3"></script>
+  <script src="app.js?v=4"></script>
+  <script src="data/en.js?v=4"></script><script src="data/ru.js?v=4"></script><script src="data/zh.js?v=4"></script><script src="data/de.js?v=4"></script><script src="data/es.js?v=4"></script><script src="data/tr.js?v=4"></script><script src="data/fr.js?v=4"></script><script src="data/it.js?v=4"></script>
   <script>initApp();</script>
 </body>
 </html>
